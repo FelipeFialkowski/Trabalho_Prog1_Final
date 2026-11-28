@@ -86,7 +86,7 @@ void consultar_pedidos(fila *pedidos){
 }
 
 fila_no* consultar_primeiro(fila *pedidos){
-    if(pedidos->primeiro = NULL)
+    if(pedidos->primeiro == NULL)
         return NULL;
     return pedidos->primeiro;
 }

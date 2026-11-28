@@ -130,9 +130,17 @@ void imprime_lista(lista_simples *estoque){
 }
 
 void inicializa_estoque(lista_simples *estoque) {
-    insere_ingrediente(estoque, 1, "Pao", rand() % 10);
-    insere_ingrediente(estoque, 2, "Carne", rand() % 10);
-    insere_ingrediente(estoque, 3, "Queijo", rand() % 10);
-    insere_ingrediente(estoque, 4, "Alface", rand() % 10);
-    insere_ingrediente(estoque, 5, "Tomate", rand() % 10);
+    insere_ingrediente(estoque, 1, "Pao", rand() % 10 + 5);
+    insere_ingrediente(estoque, 2, "Carne", rand() % 10 + 5);
+    insere_ingrediente(estoque, 3, "Queijo", rand() % 10 + 5);
+    insere_ingrediente(estoque, 4, "Alface", rand() % 10 + 5);
+    insere_ingrediente(estoque, 5, "Tomate", rand() % 10 + 5);
+    insere_ingrediente(estoque, 6, "Agua", rand() % 10 + 5);
+}
+
+int  tem_quantidade_suficiente(lista_simples *estoque, int id, int quantidade){
+    ingrediente *atual = busca_ingrediente(estoque, id);
+    if (atual == NULL || atual->quantidade < quantidade)
+        return 0;
+    return 1;
 }

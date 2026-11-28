@@ -1,71 +1,45 @@
 #include "pilha.h"
 
 void inicializa_pilha(pilha *pratos){
-
     pratos->topo = NULL;
     pratos->tamanho = 0;
-    
 }
 
-void push(pilha *pratos, int numero){
-
-
+int push(pilha *pratos, int id_receita, const char *nome) {
     pilha_no *novo = malloc(sizeof(pilha_no));
+    if (novo == NULL)
+        return 0;
 
-    if (novo == NULL){
-        return;
+    novo->elemento.id_receita = id_receita;
+    strncpy(novo->elemento.nome, nome, sizeof(novo->elemento.nome) - 1);
+    novo->elemento.nome[sizeof(novo->elemento.nome) - 1] = '\0';
 
-    }
-
-    novo->prato = numero;
     novo->prox = pratos->topo;
-
     pratos->topo = novo;
     pratos->tamanho++;
-
+    return 1;
 }
 
-void pop(pilha *pratos){
-
-    if (pratos->topo == NULL){
+void pop(pilha *pratos) {
+    if (pratos->topo == NULL)
         return;
-    }
 
     pilha_no *aux = pratos->topo;
     pratos->topo = pratos->topo->prox;
-
     free(aux);
     pratos->tamanho--;
 }
 
-pilha_no peek(pilha *pratos){
-
-    pilha_no *novo = pratos->topo;
-    return *novo;
-
+pilha_no* peek(pilha *pratos) {
+    return pratos->topo;
 }
 
-bool pilha_vazia(pilha *pratos){
-
-    if (pratos->topo == NULL){
-        return true;
-    }
-    else{
-        return false;
-    }
+bool pilha_vazia(pilha *pratos) {
+    return pratos->topo == NULL;
 }
 
-void libera_no(pilha *pratos){
-
-    if(pratos->topo == NULL){
-        return ;
+void libera_pilha(pilha *pratos) {
+    while (pratos->topo != NULL) {
+        pop(pratos);
     }
-
-    pilha_no *aux;
-    while (aux != NULL){
-        aux = pratos->topo;
-        pratos->topo = pratos->topo->prox;
-        free(aux);
-    }
-    pratos->tamanho = 0;
 }
