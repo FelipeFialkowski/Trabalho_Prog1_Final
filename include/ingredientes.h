@@ -16,6 +16,7 @@ typedef struct ingrediente{
     char nome[20];
     int quantidade; //fazer um rand para começar com uma quantidade aleatória de cada item
     struct ingrediente* prox;
+    int id_receita; //vai ser usado na hora de entregar os pratos na pilha
 }ingrediente;
 
 //Lembrete:essa struct é da estoque em si
@@ -33,6 +34,7 @@ int remove_da_lista(lista_simples *estoque,int id);
 int checa_vazia(lista_simples *estoque);
 void imprime_lista(lista_simples *estoque);
 void inicializa_estoque(lista_simples *estoque);
+int  tem_quantidade_suficiente(lista_simples *lista, int id, int quantidade);
 
 #endif
 
