@@ -41,7 +41,7 @@ ________________________________________________________________________________
 
 Funcionamento do jogo:
 
-    O jogo se inspira em outros jogos que funcionam como um simulador de cozinha, em que a cada 3 turnos um pedido é gerado sob limite de 5 pedidos máximos. O jogador consulta os pedidos pendentes, e então se dirige ao estoque, visualiza os ingredientes disponíveis e escolhe pegar os ingredientes necessários para realizar a receita que escolher, após isso ele passa por cada estação que a receita necessita para montar o prato, e então se dirige a estação de entrega e entrega o prato ao cliente, se conseguir entregar a tempo ganha 100 pontos + bonus por turno adiantado. Caso ele perca o pedido ele perderá 1 vida (inicia com 3 vidas), caso elas cheguem a zero ele perde.
+    O jogo se inspira em outros jogos que funcionam como um simulador de cozinha, em que a cada 3 turnos um pedido é gerado sob limite de 5 pedidos máximos. O jogador consulta os pedidos pendentes, e então se dirige ao estoque, visualiza os ingredientes disponíveis e escolhe pegar os ingredientes necessários para realizar a receita que escolher, após isso ele passa por cada estação que a receita necessita para montar o prato, e então se dirige a estação de entrega e entrega o prato ao cliente, se conseguir entregar a tempo ganha 100 pontos. Caso ele perca o pedido ele perderá 1 vida (inicia com 3 vidas), caso elas cheguem a zero ele perde.
 
 ______________________________________________________________________________________________________
 
