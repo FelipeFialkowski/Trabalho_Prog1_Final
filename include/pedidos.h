@@ -24,7 +24,7 @@ typedef struct fila{
 } fila;
 
 void inicializa_fila(fila *pedidos);
-void insere(fila *pedidos, int id, char prato[50], int turno, int prazo, int pontuacao);
+void insere(fila *pedidos, int id, const char *prato, int turno, int prazo, int pontuacao);
 void consultar_pedidos(fila *pedidos);
 fila_no* consultar_primeiro(fila *pedidos);
 fila_no* remover(fila *pedidos);

@@ -11,7 +11,7 @@ void inicializa_fila(fila *pedidos){
     pedidos->tamanho = 0;
 }
 
-void insere(fila *pedidos, int id, char prato[50], int turno, int prazo, int pontuacao){
+void insere(fila *pedidos, int id, const char *prato, int turno, int prazo, int pontuacao){
 
     fila_no *novo = malloc(sizeof(fila_no));
     if (novo == NULL){

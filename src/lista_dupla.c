@@ -14,7 +14,7 @@ void cria_lista_dupla(lista_dupla *lista, jogador *j){
     j->estacao_atual = lista->inicio;
 }
 
-void insere_inicio(lista_dupla *lista, int id, char nome[50]){
+void insere_inicio(lista_dupla *lista, int id, const char *nome){
 
     lista_dupla_no *novo = malloc(sizeof(lista_dupla_no));
 
@@ -39,7 +39,7 @@ void insere_inicio(lista_dupla *lista, int id, char nome[50]){
     lista->tamanho++;
 }
 
-void insere_meio(lista_dupla *lista, int id, int id_nova, char nome[50]){
+void insere_meio(lista_dupla *lista, int id, int id_nova, const char *nome){
 
     lista_dupla_no *atual = lista->inicio;
 
@@ -67,7 +67,7 @@ void insere_meio(lista_dupla *lista, int id, int id_nova, char nome[50]){
     lista->tamanho++;
 }
 
-void insere_fim(lista_dupla *lista, int id, char nome[50]){
+void insere_fim(lista_dupla *lista, int id, const char *nome){
 
     lista_dupla_no *novo = malloc(sizeof(lista_dupla_no));
 

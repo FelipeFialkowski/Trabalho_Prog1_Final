@@ -3,8 +3,9 @@ CC = gcc
 INC_DIR = include
 SRC_DIR = src
 OBJ_DIR = obj
+TEST_DIR = tests
 
-CFLAGS = -std=c2x -Wall -Wextra -Wpedantic -g -I$(INC_DIR) -fsanitize=address
+CFLAGS = -std=c23 -Wall -Wextra -Wpedantic -g -I$(INC_DIR) -fsanitize=address
 DEPFLAGS = -MMD -MP
 
 TARGET = programa
@@ -38,16 +39,16 @@ test: $(TESTS)
 	@echo ""
 	@echo "========== FIM DOS TESTES =========="
 
-teste_lista_simples: $(SRC_DIR)/teste_lista_simples.c $(OBJ_DIR)/ingredientes.o
+teste_lista_simples: $(TEST_DIR)/teste_lista_simples.c $(OBJ_DIR)/ingredientes.o
 	$(CC) $(CFLAGS) $^ -o $@
 
-teste_lista_dupla: $(SRC_DIR)/teste_lista_dupla.c $(OBJ_DIR)/lista_dupla.o
+teste_lista_dupla: $(TEST_DIR)/teste_lista_dupla.c $(OBJ_DIR)/lista_dupla.o
 	$(CC) $(CFLAGS) $^ -o $@
 
-teste_pilha: $(SRC_DIR)/teste_pilha.c $(OBJ_DIR)/pilha.o
+teste_pilha: $(TEST_DIR)/teste_pilha.c $(OBJ_DIR)/pilha.o
 	$(CC) $(CFLAGS) $^ -o $@
 
-teste_fila: $(SRC_DIR)/teste_fila.c $(OBJ_DIR)/pedidos.o $(OBJ_DIR)/receitas.o
+teste_fila: $(TEST_DIR)/teste_fila.c $(OBJ_DIR)/pedidos.o $(OBJ_DIR)/receitas.o
 	$(CC) $(CFLAGS) $^ -o $@
 
 clean:

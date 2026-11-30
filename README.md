@@ -1,59 +1,70 @@
-Estrutura dos arquivos:
-```text
-Trabalho_Prog1_Final/
-├── Makefile
-├── README.md
-├── include/
-│ ├── lista_dupla.h
-│ ├── pilha.h
-│ ├── fila.h
-│ ├── ingredientes.h
-├── src/
-│ ├── main.c
-│ ├── lista_dupla.c
-│ ├── pilha.c
-│ ├── fila.c
-│ ├── ingredientes.c
-└── 
-```
-Felipe 10/11
+========================== Trabalho final da disciplina Programação 1 ==========================
 
- Criado estrutura das pastas e arquivos, Makefile, lista simples e menu de opções para o usuário.
+Grupo composto por Felipe Fialkowski(GRR20262213) e Fernando Augusto Schlichta Kojima (GRR20264302).
 
-12//11/26
+Instruções para compilação:
 
-Kojima-Inicio da implementação das estacoes e das receitas e a finalização do header da lista simples encadeada.
+make clean:
+    Apaga os arquivos compilados
 
-14/11/26
+make:
+    Compila o codigo e cria o arquivo executavel programa
 
-Kojima - começo da criação das estruturas da lista encadeada simples(chamamos de ingredientes)
+make run: 
+    Compila o codigo e executa o programa
 
-16/11/59
+make test:
+    Compila os arquivos de teste e executa eles
 
-Kojima - Continuação da implementação das funções da lista encadeada simples
+_______________________________________________________________________________________________________
 
-20/11/26
+Comandos do jogo:                                       Explicação:
 
-Felipe - Deixei a estrutura da pasta mais organizada, corrigi makefile, e *importante* mudei alguns nomes dos parametros e structs da lista simples porque quando compilava dava erro nos argumentos e no tipo das funções, então ficou:
+    [1] Consultar pedidos                               Mostra ao usuarios os pedidos pendentes.
+    [2] Consultar estoque                               Mostra ao usuarios os ingredientes no estoque (o jogador deve estar na estação estoque).
+    [3] Ir para proxima estacao                         Avança para a proxima estação e aumenta um turno.
+    [4] Ir para estacao anterior                        Volta para a estação anterior e aumenta um turno.
+    [5] Pegar Ingredientes                              Pega os ingredientes necessários para fazer a receita que o usuários escolher.
+    [6] Cortar                                          Realiza a ação de cortar na estação de corte.
+    [7] Cozinhar                                        Realiza a ação de cozinhar na estação fogão.                     
+    [8] Montar Prato                                    Realiza a ação de montar o prato na estação de montagem.
+    [9] Entregar Prato                                  Realiza a ação de entregar o prato na estação de entrega.
+    [10] Aguradar voluntariamente                       Deixa o turno passar sem fazer nenhuma ação.
+    [0] Sair do jogo                                    Sai do jogo.
+______________________________________________________________________________________________________
 
-Nó da lista simples: ingrediente
-Lista simples em si: lista_simples
-Argumentos nas funções: estoque(Kojima:eu tava me dando gasight achando que eu tinha trocado o nome sem saber)
+Funcionamento do jogo:
 
-21/11/26 
+    O jogo se inspira em outros jogos que funcionam como um simulador de cozinha, em que a cada 3 turnos um pedido é gerado sob limite de 5 pedidos máximos. O jogador consulta os pedidos pendentes, e então se dirige ao estoque, visualiza os ingredientes disponíveis e escolhe pegar os ingredientes necessários para realizar a receita que escolher, após isso ele passa por cada estação que a receita necessita para montar o prato, e então se dirige a estação de entrega e entrega o prato ao cliente, os pedidos possuem um prazo máximo de 25 turnos, caso esse tempo ultrapasse o jogador perderá 50 pontos, mas se conseguir entregar a tempo ganha 100 pontos + bonus por turno adiantado. Caso ele perca o pedido ele perderá 1 vida (inicia com 3 vidas), caso elas cheguem a zero ele perde.
 
-Felipe - Coloquei o address sanitizer no makefile, implementei lista dupla e pilha com a maioria das suas funções, atualizei o menu, e comecei a fazer a fila.
+______________________________________________________________________________________________________
 
-Kojima - Termino da implementação da lista simples colocando a checagem da lista vazia onde importava,além disso corrigi alguns bugs no codigo da lista_dupla, movendo os includes para o.h(não é bug mas me da agonia quando ta fora) e adicionei a mudança de tamanho nas funções da lista,além de inicializar ela com tamanho 0.
+Estruturas de dados utilizadas:
 
-23-11-26
+    Lista Simples:
 
-Kojima - resolvi adicionar o tamanho dentro dos codigos da pilha(o enunciado não pedia mas acho melhor ter a informação do tamanho)
+        A lista simples foi utilizada para representar o estoque dos ingredientes, em que cada nó da lista é um ingrediente, representado por uma struct com seu nome, id e quantidade
 
-26/11/26
+    Lista Dupla:
 
-Kojima - Arrumei erros da main, um deles era que estava dando para entregar pedidos de qualquer estação e o outro era que a gente não estava destruindo as estações no fim do programa, aleḿ disso arrumei o programa para que ele pude-se criar um estoque ja pronto de produtos e arrumei alguns eros no pedidos.c e .h assim como a inicialização dos pedidos, só faltou criar o esquema para pegar os ingredientes do estoque e poder preparar eles...meio que todo o looping do jogo se for parar pra pensar
+        A lista dupla foi utilizada para representar as estações do jogo, em que cada nó da lista é uma estação, representada por uma struct com seu id e nome
 
-27/11/26
+    Fila:
 
-Kojima - Correção do menu para adicionar mais opções e criação do sistema de pegar e preparar os pratos(retirar eles do estoque,cortar,esquentar,montar e entregar)
+        A fila foi utilizada para representar os pedidos dos clientes, em que cada nó é um pedido, representado por uma struct com seu id, nome, turno que foi pedido, prazo maximo e a pontuação recebedia
+    
+    Pilha:
+
+        A pilha foi utilizada para representar os pratos feitos e que deverão ser entregues, cada nó da pilha é um prato, representado por uma struct com o nome e o id da receita. Ela é especiamente útil para que o pedido entregue seja o que esteja em seu topo
+
+______________________________________________________________________________________________________
+
+Instruções para testes:
+
+    Para rodar os testes basta apenas digitar make test e ele mostrará o log dos testes feitos com cada estrutura de dado.
+
+______________________________________________________________________________________________________
+
+Limitações conhecidas:
+
+    A principla limitação consiste na concentração da lógica do programa no main, que no presente momento é um desafio, mas isso mudará.
