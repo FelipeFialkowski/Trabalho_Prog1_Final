@@ -9,9 +9,11 @@ DEPFLAGS = -MMD -MP
 
 TARGET = programa
 
-SRC = $(wildcard $(SRC_DIR)/*.c)
+SRC = $(filter-out $(SRC_DIR)/teste_%.c, $(wildcard $(SRC_DIR)/*.c))
 OBJ = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(SRC))
 DEP = $(OBJ:.o=.d)
+
+TESTS = teste_lista_simples teste_lista_dupla teste_pilha teste_fila
 
 all: $(TARGET)
 
@@ -25,9 +27,32 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 run: $(TARGET)
 	./$(TARGET)
 
+test: $(TESTS)
+	@echo ""
+	@echo "========== EXECUTANDO TESTES =========="
+	@for t in $(TESTS); do \
+		echo ""; \
+		echo ">>> $$t"; \
+		./$$t; \
+	done
+	@echo ""
+	@echo "========== FIM DOS TESTES =========="
+
+teste_lista_simples: $(SRC_DIR)/teste_lista_simples.c $(OBJ_DIR)/ingredientes.o
+	$(CC) $(CFLAGS) $^ -o $@
+
+teste_lista_dupla: $(SRC_DIR)/teste_lista_dupla.c $(OBJ_DIR)/lista_dupla.o
+	$(CC) $(CFLAGS) $^ -o $@
+
+teste_pilha: $(SRC_DIR)/teste_pilha.c $(OBJ_DIR)/pilha.o
+	$(CC) $(CFLAGS) $^ -o $@
+
+teste_fila: $(SRC_DIR)/teste_fila.c $(OBJ_DIR)/pedidos.o $(OBJ_DIR)/receitas.o
+	$(CC) $(CFLAGS) $^ -o $@
+
 clean:
-	rm -rf $(OBJ_DIR) $(TARGET)
+	rm -rf $(OBJ_DIR) $(TARGET) $(TESTS)
 
 -include $(DEP)
 
-.PHONY: all run clean
+.PHONY: all run clean test
