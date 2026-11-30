@@ -1,5 +1,8 @@
 #ifndef PEDIDOS_H
 #define PEDIDOS_H
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 typedef struct fila_no{
 
