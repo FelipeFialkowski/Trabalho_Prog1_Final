@@ -2,6 +2,11 @@
 
 Grupo composto por Felipe Fialkowski(GRR20262213) e Fernando Augusto Schlichta Kojima (GRR20264302).
 
+Reponsabilidades de cada um:
+
+    No geral as responsabilidades estavam meio juntas, porque o Kojima fez a lista_simples de começo, aí eu (Felipe) criei o makefile e comecei a organizar o fluxo do jogo no main, depois começei a fazer as outras estruturas de dados, ele também foi colocando mais funções pra elas, aí eu fiz o sistema de pontuação e entrega de pedidos, que depois o Kojima integrou com a pilha e fez cada estação, e por final eu separei o main.c de jogo.c pra ficar mais modular e fiz o README.md, enquanto o kojima fez os testes e atualizou o makefile.
+_______________________________________________________________________________________________________
+
 Instruções para compilação:
 
 make clean:
@@ -65,6 +70,19 @@ Instruções para testes:
 
 ______________________________________________________________________________________________________
 
-Limitações conhecidas:
+Decisões de implementação:
 
-    A principla limitação consiste na concentração da lógica do programa no main, que no presente momento é um desafio, mas isso mudará.
+    Para cada estrutura de dados nós criamos um arquivo .h e .c. No .h deixamos os prototipos de funções e definição das structs dos nós e estruturas, e no .c fizemos todas funções que envolvem a estrutura de dado. Isso contribui para não confundir funções de cada estrutura.
+
+    Criamos um arquivo receitas .c e .h para separar de outras partes do codigo o nome das receitas e quais seus ingredientes (deixamos a inicializaão do estoque em ingredientes.c porque ele é o arquivo responsável pelo estoque).
+
+    Criamos um arquivo apenas para imprimir o menu, porque no main ele poluiria demais o codigo.
+
+    No main decidimos deixar a inicialização das variaveis e estruturas e criamos um switch para decidir o que o jogo fará de acorco com a escolha do jogador (usamos fgets para garantir que seja digitado um número).
+
+    No arquivo jogo está as funções referentes a cada case do switch (se deixasse no main ele ficaria muito grande e poluido).
+
+______________________________________________________________________________________________________
+
+
+

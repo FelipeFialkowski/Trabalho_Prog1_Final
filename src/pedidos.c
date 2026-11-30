@@ -70,7 +70,7 @@ void gerar_pedido(fila *pedidos, int turno, int *proximo_id){
     if(turno > 0 && turno % 3 == 0){
         char *pratos[] = {"Hamburguer", "Salada", "Sopa"};
         int escolhido = rand() % 3;
-        insere(pedidos, *proximo_id, pratos[escolhido], turno, turno + 10, 100);
+        insere(pedidos, *proximo_id, pratos[escolhido], turno, turno + 25, 100);
         (*proximo_id)++;
     }
 }

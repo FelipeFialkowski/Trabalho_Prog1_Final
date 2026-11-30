@@ -27,3 +27,4 @@ void imprime_menu(jogador *j, int turno, int pontuacao, int vidas){
     printf("______________________________\n");
 
     }
+ 

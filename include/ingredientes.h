@@ -1,9 +1,3 @@
-/*
-Autor: Felipe e Kojima
-Ultima modificação: 12-11-2026
-Lista Simples Encadeada
-*/
-
 #ifndef INGREDIENTES_H
 #define INGREDIENTES_H
 #include <stdio.h>
@@ -38,6 +32,5 @@ int  tem_quantidade_suficiente(lista_simples *lista, int id, int quantidade);
 
 #endif
 
-//tava pensando, se um ingrediente tiver quantidade = 0 vamos mantes na lista e dizer que precisa
-//reestocar.
+
 
