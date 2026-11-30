@@ -34,7 +34,7 @@ test: $(TESTS)
 	@for t in $(TESTS); do \
 		echo ""; \
 		echo ">>> $$t"; \
-		./$$t; \
+		./$$t || exit 1; \
 	done
 	@echo ""
 	@echo "========== FIM DOS TESTES =========="

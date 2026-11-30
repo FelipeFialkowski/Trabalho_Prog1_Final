@@ -1,4 +1,5 @@
 ========================== Trabalho final da disciplina Programação 1 ==========================
+ Caos na Cozinha
 
 Grupo composto por Felipe Fialkowski(GRR20262213) e Fernando Augusto Schlichta Kojima (GRR20264302).
 
@@ -66,7 +67,7 @@ ________________________________________________________________________________
 
 Instruções para testes:
 
-    Para rodar os testes basta apenas digitar make test e ele mostrará o log dos testes feitos com cada estrutura de dado.
+    Para rodar os testes basta apenas digitar make test e ele mostrará o log dos testes feitos com cada estrutura.
 
 ______________________________________________________________________________________________________
 
@@ -84,5 +85,8 @@ Decisões de implementação:
 
 ______________________________________________________________________________________________________
 
+Limitação conhecida:
+
+    O jogador só perde a vida quando tenta entregar o pedido com o prazo ultrapassado, não é algo que impede a jogabilidade do jogo, porque os pedido devem ser entregue na ordem, mas é uma limitação.
 
 

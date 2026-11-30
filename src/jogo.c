@@ -1,6 +1,5 @@
 #include "jogo.h"
 
-char entrada[50];
 
 void ver_pedidos(variaveis *jogo){
 
@@ -43,6 +42,8 @@ void voltar_estacao(variaveis *jogo){
 }
 
 void separ_ingredientes(variaveis *jogo){
+
+    char entrada[50];
 
     if(jogo->j.estacao_atual->id != 1){
         printf("Não é possivel pegar ingredientes fora do estoque\n");
@@ -241,6 +242,8 @@ void montar(variaveis *jogo){
 
 void entregar_pedido(variaveis *jogo){
 
+    char entrada[50];
+
     if(jogo->j.estacao_atual->id != 5){
         printf("Pratos só podem ser entregados na area de entrega\n");
         return;
@@ -346,6 +349,12 @@ void passar_turno_voluntariamente(variaveis *jogo){
 }
 
 void inicializa_jogo(variaveis *jogo){
+
+    
+    jogo->turno = 0;
+    jogo->pontuacao = 0;
+    jogo->vidas = 3;
+    jogo->proximo_id = 1;
 
     jogo->estoque = cria_lista();
 

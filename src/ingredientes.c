@@ -6,6 +6,11 @@
 
 lista_simples* cria_lista(void){
     lista_simples *estoque = malloc(sizeof(lista_simples));
+
+    if (estoque == NULL){
+        return NULL;
+    }
+
     estoque->inicio = NULL;
     estoque->tamanho = 0;
     return estoque;
@@ -26,6 +31,9 @@ void destroi_lista(lista_simples *estoque){
 int insere_ingrediente(lista_simples *estoque,int id,const char *nome,int quantidade){
     ingrediente *novo = malloc(sizeof(ingrediente)); //cria um novo nó
 
+    if (novo == NULL){
+        return 0;
+    }
     novo->id = id;
     strncpy(novo->nome, nome, sizeof(novo->nome) - 1);
     novo->nome[sizeof(novo->nome) - 1] = '\0';  // garante que termina com \0
@@ -111,8 +119,9 @@ int remove_da_lista(lista_simples *estoque,int id){
 }
 
 int checa_vazia(lista_simples *estoque){
-    if(estoque->inicio == NULL || estoque == NULL)
+    if(estoque == NULL || estoque->inicio == NULL){
         return 1; //é vazia ou deu erro
+    }
     return 0; //não é vazia
 }
 
@@ -138,7 +147,10 @@ void inicializa_estoque(lista_simples *estoque) {
     insere_ingrediente(estoque, 6, "Agua", rand() % 10 + 5);
 }
 
-int  tem_quantidade_suficiente(lista_simples *estoque, int id, int quantidade){
+int tem_quantidade_suficiente(lista_simples *estoque, int id, int quantidade){
+
+    if (quantidade <= 0)
+        return 0;
     ingrediente *atual = busca_ingrediente(estoque, id);
     if (atual == NULL || atual->quantidade < quantidade)
         return 0;

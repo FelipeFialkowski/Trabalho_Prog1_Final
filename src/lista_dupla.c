@@ -47,6 +47,9 @@ void insere_meio(lista_dupla *lista, int id, int id_nova, const char *nome){
     while (atual != NULL && atual->id != id)
         atual = atual->prox;
     
+    if (atual == NULL){
+        return;
+    }
     if(atual->prox == NULL){
         insere_fim(lista, id_nova, nome);
         return; //precisa desse return por que se não ele continua dando insert depois do fim
@@ -131,7 +134,7 @@ void remove_estacao(lista_dupla *lista, int id){
 
 bool avancar(jogador *j){
 
-    if (j->estacao_atual->prox != NULL){
+    if (j != NULL && j->estacao_atual->prox != NULL){
         j->estacao_atual = j->estacao_atual->prox;
         return true;
     }
@@ -140,7 +143,7 @@ bool avancar(jogador *j){
 
 bool voltar(jogador *j){
 
-    if (j->estacao_atual->ant != NULL){
+    if (j != NULL && j->estacao_atual->ant != NULL){
         j->estacao_atual = j->estacao_atual->ant;
         return true;
     }

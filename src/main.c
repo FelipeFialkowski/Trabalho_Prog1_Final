@@ -1,12 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
-#include "ingredientes.h"
-#include "lista_dupla.h"
 #include "menu.h"
 #include "time.h"
-#include "pedidos.h"   
-#include "receitas.h" 
-#include "pilha.h"
 #include "jogo.h"
 
 int main(){
@@ -14,23 +7,19 @@ int main(){
     srand(time(NULL));
 
     // Inicialização do jogo
+
     variaveis jogo = {0};
-    
-    jogo.turno = 0;
-    jogo.pontuacao = 0;
-    jogo.vidas = 3;
-    jogo.proximo_id = 1;
+    inicializa_jogo(&jogo);
 
     char entrada[50];
     int opcao = -1;
 
-    inicializa_jogo(&jogo);
-    
     while (opcao != 0 && jogo.pontuacao < 500 && jogo.vidas > 0){
 
         if(jogo.pontuacao < 0){
             jogo.pontuacao = 0;
         }
+
         imprime_menu(&jogo.j, jogo.turno, jogo.pontuacao, jogo.vidas);
        
         if (fgets(entrada, sizeof(entrada), stdin) == NULL) 

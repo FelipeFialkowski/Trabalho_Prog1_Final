@@ -39,7 +39,7 @@ void montar_receitas(){
 }
 
 receita* busca_receita(int id){
-    for(int i = 0; i < 3; i++){
+    for(int i = 0; i < QTD_RECEITAS; i++){
         if(receitas[i].id == id)
             return &receitas[i];
     }
